@@ -1,0 +1,46 @@
+<p>Számláló: {{szamlalo}}</p>
+<button (click)="novel()">Növel</button>
+
+<p>{{tomb}}</p>
+<p>{{tomb|json}}</p>
+<p>{{tomb[1]|json}}</p>
+<p>{{tomb[1].nev}}</p>
+<p>{{tomb[1]["nev"]}}</p>
+
+{{ujNev}}
+
+<div>
+    <input [(ngModel)]="ujNev">
+    <button (click)="nevHozzaad()" >Hozzáad</button>
+</div>
+
+
+<ul>
+@for(t of tomb; track t.id){
+
+    <li>{{t.nev}}</li>
+}
+
+</ul>
+
+<div class="container">
+    <!-- {{chefs|json}} -->
+    <div class="row">
+     
+            @for(sef of chefs; track sef.id)
+            {
+                <div class="card col-3">
+                    <img class="card-img-top" [src]="sef.image" [alt]="sef.name">
+                    <div class="card-body">
+                    <h5 class="card-title">{{sef.name}}</h5>
+                    <p class="card-text">{{sef.description}}</p>
+                    </div>
+                    <div class="card-footer">
+                    <small class="text-muted">Rent chefs</small>
+                    </div>
+                </div>  
+            }
+      
+    </div>
+</div>
+
